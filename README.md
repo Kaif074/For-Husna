@@ -1,91 +1,143 @@
-# Welcome to Your Miaoda Project
+# Get Well Soon Husna 💕
 
-## Project Info
+A heartwarming mobile H5 application designed to send get-well-soon wishes to Husna through interactive messages and Bollywood-themed visuals.
 
-## Project Directory
+## 🌟 Features
 
-```
-├── README.md # Documentation
-├── components.json # Component library configuration
-├── index.html # Entry file
-├── package.json # Package management
-├── postcss.config.js # PostCSS configuration
-├── public # Static resources directory
-│   ├── favicon.png # Icon
-│   └── images # Image resources
-├── src # Source code directory
-│   ├── App.tsx # Entry file
-│   ├── components # Components directory
-│   ├── context # Context directory
-│   ├── db # Database configuration directory
-│   ├── hooks # Common hooks directory
-│   ├── index.css # Global styles
-│   ├── layout # Layout directory
-│   ├── lib # Utility library directory
-│   ├── main.tsx # Entry file
-│   ├── routes.tsx # Routing configuration
-│   ├── pages # Pages directory
-│   ├── services # Database interaction directory
-│   ├── types # Type definitions directory
-├── tsconfig.app.json # TypeScript frontend configuration file
-├── tsconfig.json # TypeScript configuration file
-├── tsconfig.node.json # TypeScript Node.js configuration file
-└── vite.config.ts # Vite configuration file
-```
+- 🌸 Beautiful pink-themed design with romantic atmosphere
+- 💐 Interactive pink flower on start screen (tap or swipe to begin)
+- 📱 Mobile-first responsive design
+- 🎬 10 sequential messages with Bollywood movie references
+- 🖼️ Beautiful Bollywood actor photos and movie scenes
+- ⬅️➡️ Left/right navigation between messages
+- 🌺 Decorative flower designs on screen edges
+- ✨ Smooth animations and transitions
 
-## Tech Stack
+## 🚀 Quick Deploy
 
-Vite, TypeScript, React, Supabase
+### Deploy to Vercel (Recommended)
 
-## Development Guidelines
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new)
 
-### How to edit code locally?
+1. Push your code to GitHub
+2. Go to [Vercel](https://vercel.com)
+3. Click "New Project"
+4. Import your GitHub repository
+5. Vercel will auto-detect the settings
+6. Click "Deploy"
 
-You can choose [VSCode](https://code.visualstudio.com/Download) or any IDE you prefer. The only requirement is to have Node.js and npm installed.
+### Deploy to Netlify
 
-### Environment Requirements
+1. Push your code to GitHub
+2. Go to [Netlify](https://netlify.com)
+3. Click "Add new site" → "Import an existing project"
+4. Connect to GitHub and select your repository
+5. Build settings:
+   - Build command: `pnpm build:vercel` or `npm run build`
+   - Publish directory: `dist`
+6. Click "Deploy"
 
-```
-# Node.js ≥ 20
-# npm ≥ 10
-Example:
-# node -v   # v20.18.3
-# npm -v    # 10.8.2
-```
+## 📦 Local Development
 
-### Installing Node.js on Windows
+### Prerequisites
 
-```
-# Step 1: Visit the Node.js official website: https://nodejs.org/, click download. The website will automatically suggest a suitable version (32-bit or 64-bit) for your system.
-# Step 2: Run the installer: Double-click the downloaded installer to run it.
-# Step 3: Complete the installation: Follow the installation wizard to complete the process.
-# Step 4: Verify installation: Open Command Prompt (cmd) or your IDE terminal, and type `node -v` and `npm -v` to check if Node.js and npm are installed correctly.
-```
+- Node.js 18+ 
+- pnpm (recommended) or npm
 
-### Installing Node.js on macOS
+### Installation & Running
 
-```
-# Step 1: Using Homebrew (Recommended method): Open Terminal. Type the command `brew install node` and press Enter. If Homebrew is not installed, you need to install it first by running the following command in Terminal:
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-Alternatively, use the official installer: Visit the Node.js official website. Download the macOS .pkg installer. Open the downloaded .pkg file and follow the prompts to complete the installation.
-# Step 2: Verify installation: Open Command Prompt (cmd) or your IDE terminal, and type `node -v` and `npm -v` to check if Node.js and npm are installed correctly.
+```bash
+# Install dependencies
+pnpm install
+# or
+npm install
+
+# Start development server
+pnpm dev
+# or
+npm run dev
+
+# Build for production
+pnpm build
+# or
+npm run build
+
+# Preview production build
+pnpm preview
+# or
+npm run preview
 ```
 
-### After installation, follow these steps:
+## 📁 Project Structure
 
 ```
-# Step 1: Download the code package
-# Step 2: Extract the code package
-# Step 3: Open the code package with your IDE and navigate into the code directory
-# Step 4: In the IDE terminal, run the command to install dependencies: npm i
-# Step 5: In the IDE terminal, run the command to start the development server: npm run dev -- --host 127.0.0.1
-# Step 6: if step 5 failed, try this command to start the development server: npx vite --host 127.0.0.1
+├── README.md                 # Documentation
+├── DEPLOYMENT.md            # Detailed deployment guide
+├── vercel.json              # Vercel configuration
+├── package.json             # Dependencies
+├── vite.config.ts           # Vite configuration
+├── tailwind.config.js       # Tailwind CSS config
+├── src/
+│   ├── pages/
+│   │   ├── StartScreen.tsx      # Landing page with flower
+│   │   └── MessageScreen.tsx    # Message display page
+│   ├── components/ui/           # shadcn/ui components
+│   ├── routes.tsx               # Route configuration
+│   ├── App.tsx                  # Main app component
+│   ├── index.css                # Global styles & theme
+│   └── main.tsx                 # Entry point
+└── public/                      # Static assets
 ```
 
-### How to develop backend services?
+## 🎨 Tech Stack
 
-Configure environment variables and install relevant dependencies.If you need to use a database, please use the official version of Supabase.
+- **React 18** - UI framework
+- **TypeScript** - Type safety
+- **Vite** - Build tool
+- **Tailwind CSS** - Styling
+- **shadcn/ui** - UI components
+- **Lucide React** - Icons
 
-## Learn More
+## 🛠️ Customization
 
-You can also check the help documentation: Download and Building the app（ [https://intl.cloud.baidu.com/en/doc/MIAODA/s/download-and-building-the-app-en](https://intl.cloud.baidu.com/en/doc/MIAODA/s/download-and-building-the-app-en)）to learn more detailed content.
+### Theme Colors
+
+Edit `src/index.css` to customize the pink color theme:
+
+```css
+:root {
+  --primary: 330 85% 55%;      /* Hot pink */
+  --secondary: 340 75% 75%;    /* Light pink */
+  --accent: 350 90% 88%;       /* Blush pink */
+}
+```
+
+### Messages
+
+Edit `src/pages/MessageScreen.tsx` to customize messages:
+
+```typescript
+const messages = [
+  {
+    text: "Your message here",
+    image: "image-url-here",
+  },
+];
+```
+
+## 📱 Browser Support
+
+- Chrome (latest)
+- Firefox (latest)
+- Safari (latest)
+- Edge (latest)
+- Mobile browsers (iOS Safari, Chrome Mobile)
+
+## 📄 License
+
+Made with 💕 for Husna - Get well soon! 🌸
+
+---
+
+For detailed deployment instructions, see [DEPLOYMENT.md](./DEPLOYMENT.md)
+
