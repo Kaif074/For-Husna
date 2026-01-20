@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const messages = [
   {
@@ -8,23 +10,23 @@ const messages = [
   },
   {
     text: "All Izz Well Husna ji❤️‍🩹",
-    image: "https://miaoda-site-img.s3cdn.medo.dev/images/59274a3e-5b61-45a8-8163-7083872ed47d.jpg",
+    image: "https://miaoda-conversation-file.s3cdn.medo.dev/user-922zm5ufr9j4/conv-923ooyfptqf4/20260120/file-923z3eivcfeo.png",
   },
   {
     text: "Haar kar jeetne waale ko baazigar kehte hai (jeeto uss bhukhar sa aap baazigar ho)💝",
-    image: "https://miaoda-site-img.s3cdn.medo.dev/images/c9e8e4cb-353a-4860-a9c8-9b8060132c79.jpg",
+    image: "https://miaoda-conversation-file.s3cdn.medo.dev/user-922zm5ufr9j4/conv-923ooyfptqf4/20260120/file-9240r18hwav4.png",
   },
   {
     text: "Babu moshai, zindagi badi honi chahiye, lambhi nahi💖 (chota tho aap ho but)",
-    image: "https://miaoda-site-img.s3cdn.medo.dev/images/0903537d-ecf2-4f3b-a07d-4c3392180dfc.jpg",
+    image: "https://miaoda-conversation-file.s3cdn.medo.dev/user-922zm5ufr9j4/conv-923ooyfptqf4/20260120/file-92419vz4n01s.png",
   },
   {
     text: "Tension lene ka nahi, sirf dene ka!(give that tension to your bhukhar)",
-    image: "https://miaoda-site-img.s3cdn.medo.dev/images/59274a3e-5b61-45a8-8163-7083872ed47d.jpg",
+    image: "https://miaoda-conversation-file.s3cdn.medo.dev/user-922zm5ufr9j4/conv-923ooyfptqf4/20260120/file-9242e85vj18g.png",
   },
   {
-    text: "Get well soon Sundi💔",
-    image: "https://miaoda-site-img.s3cdn.medo.dev/images/c9e8e4cb-353a-4860-a9c8-9b8060132c79.jpg",
+    text: "Get well soon Sundi💔 (husna aap tiger ho)",
+    image: "https://miaoda-conversation-file.s3cdn.medo.dev/user-922zm5ufr9j4/conv-923ooyfptqf4/20260120/file-9244p3glu680.png",
   },
   {
     text: "Utha le re baba... Jaldi utha le (Husna ko nahi uski bhukar ko utha la)",
@@ -52,7 +54,8 @@ export default function MessageScreen() {
     return () => clearTimeout(timer);
   }, []);
 
-  const handleTap = () => {
+  const handleNext = (e: React.MouseEvent) => {
+    e.stopPropagation();
     if (currentIndex < messages.length - 1 && !isAnimating) {
       setIsAnimating(true);
       setCurrentIndex(currentIndex + 1);
@@ -61,13 +64,38 @@ export default function MessageScreen() {
     }
   };
 
+  const handlePrevious = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (currentIndex > 0 && !isAnimating) {
+      setIsAnimating(true);
+      setCurrentIndex(currentIndex - 1);
+      setShowTapHint(false);
+      setTimeout(() => setIsAnimating(false), 500);
+    }
+  };
+
+  const handleScreenClick = (e: React.MouseEvent) => {
+    const screenWidth = window.innerWidth;
+    const clickX = e.clientX;
+    
+    // Left third of screen - previous
+    if (clickX < screenWidth / 3) {
+      handlePrevious(e);
+    }
+    // Right two-thirds of screen - next
+    else {
+      handleNext(e);
+    }
+  };
+
   const currentMessage = messages[currentIndex];
   const isLastMessage = currentIndex === messages.length - 1;
+  const isFirstMessage = currentIndex === 0;
 
   return (
     <div
       className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-background via-accent to-secondary p-4 overflow-hidden relative"
-      onClick={handleTap}
+      onClick={handleScreenClick}
     >
       <div className="absolute inset-0 opacity-20">
         <div className="absolute top-10 right-10 w-32 h-32 bg-primary rounded-full blur-3xl animate-pulse-slow" />
@@ -107,7 +135,7 @@ export default function MessageScreen() {
 
         {showTapHint && !isLastMessage && (
           <div className="flex items-center gap-2 text-muted-foreground bg-card/60 backdrop-blur-sm px-4 py-2 rounded-full animate-fade-in">
-            <span className="text-sm max-sm:text-xs">Tap anywhere to continue</span>
+            <span className="text-sm max-sm:text-xs">Tap left for previous, right for next</span>
             <span className="text-lg animate-pulse">👆</span>
           </div>
         )}
@@ -140,6 +168,32 @@ export default function MessageScreen() {
             />
           ))}
         </div>
+      </div>
+
+      {/* Navigation Buttons */}
+      <div className="fixed bottom-8 left-0 right-0 flex justify-between px-8 z-20 max-w-2xl mx-auto">
+        <Button
+          onClick={handlePrevious}
+          disabled={isFirstMessage}
+          variant="secondary"
+          size="icon"
+          className={`rounded-full w-12 h-12 shadow-lg transition-opacity ${
+            isFirstMessage ? "opacity-30" : "opacity-80 hover:opacity-100"
+          }`}
+        >
+          <ChevronLeft className="w-6 h-6" />
+        </Button>
+        <Button
+          onClick={handleNext}
+          disabled={isLastMessage}
+          variant="secondary"
+          size="icon"
+          className={`rounded-full w-12 h-12 shadow-lg transition-opacity ${
+            isLastMessage ? "opacity-30" : "opacity-80 hover:opacity-100"
+          }`}
+        >
+          <ChevronRight className="w-6 h-6" />
+        </Button>
       </div>
     </div>
   );
