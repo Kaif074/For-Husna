@@ -30,15 +30,19 @@ const messages = [
   },
   {
     text: "Utha le re baba... Jaldi utha le (Husna ko nahi uski bhukar ko utha la)",
-    image: "https://miaoda-site-img.s3cdn.medo.dev/images/0903537d-ecf2-4f3b-a07d-4c3392180dfc.jpg",
+    image: "https://miaoda-conversation-file.s3cdn.medo.dev/user-922zm5ufr9j4/conv-923ooyfptqf4/20260120/file-9249iq6io6bk.png",
   },
   {
     text: "Bade bade shehron mein aisi chhoti chhoti baatein hoti rehti hain, Senorita. (aur chota logo ko bhukar bhi hoti hai😢)",
-    image: "https://miaoda-site-img.s3cdn.medo.dev/images/59274a3e-5b61-45a8-8163-7083872ed47d.jpg",
+    image: "https://miaoda-conversation-file.s3cdn.medo.dev/user-922zm5ufr9j4/conv-923ooyfptqf4/20260120/file-924a9wtuje2o.png",
   },
   {
     text: "Inshallah you will come out at the other end, all well❣️",
-    image: "https://miaoda-site-img.s3cdn.medo.dev/images/87b19a80-a1f0-4f90-a0a6-9ecb29790bfb.jpg",
+    image: "https://miaoda-conversation-file.s3cdn.medo.dev/user-922zm5ufr9j4/conv-923ooyfptqf4/20260120/file-924b78gn0kqo.png",
+  },
+  {
+    text: "Fever please leave Husna alone (Bhaisahab Aap Convince Ho Gaye Ya Mai Aur Bolu?)😌",
+    image: "https://miaoda-conversation-file.s3cdn.medo.dev/user-922zm5ufr9j4/conv-923ooyfptqf4/20260120/file-924delhe47b5.png",
   },
 ];
 
@@ -144,7 +148,7 @@ export default function MessageScreen() {
           <div className="text-center mt-4 animate-fade-in" style={{ animationDelay: "0.5s" }}>
             <div className="bg-primary/10 backdrop-blur-sm px-6 py-4 rounded-2xl border border-primary/30">
               <p className="text-2xl max-sm:text-xl font-bold gradient-text mb-2">
-                We love you, Husna! 💕
+                Allah aapko shifaa aata kare 💕
               </p>
               <p className="text-sm text-muted-foreground">
                 Get well soon and come back stronger! ✨
